@@ -29,6 +29,7 @@
     "wrangler": "^4.169.1"
   },
   "overrides": {
-    "postcss-selector-parser": "^6.1.5"
+    "postcss-selector-parser": "^6.1.5",
+    "@astrojs/compiler-rs": "0.5.2"
   }
 }
