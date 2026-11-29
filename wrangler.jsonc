@@ -1,0 +1,12 @@
+{
+  "name": "minimal-portfolio",
+  "compatibility_date": "2026-11-29",
+  // Attach the production domain to this Worker.
+  // The zone (witzdam.com) must be on the same Cloudflare account.
+  "routes": [
+    {
+      "pattern": "minimal-portfolio.witzdam.com",
+      "custom_domain": true
+    }
+  ]
+}

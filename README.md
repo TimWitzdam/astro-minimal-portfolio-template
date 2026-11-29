@@ -16,7 +16,7 @@
 - Fast and SEO optimized blog with Markdown support
 - Fully customizable
 - Home, About, Projects and Blog pages
-- Self host ready with Docker Compose
+- Deployable to Cloudflare Workers
 
 ## 🚀 Getting started
 
@@ -51,6 +51,45 @@ All commands are run from the root of the project, from a terminal:
 | `npm run dev`     | Starts local dev server at `localhost:4321`  |
 | `npm run build`   | Build your production site to `./dist/`      |
 | `npm run preview` | Preview your build locally, before deploying |
+| `npm run deploy`  | Build and deploy to Cloudflare Workers       |
+
+## ☁️ Deploy to Cloudflare Workers
+
+The site is configured for deployment to [Cloudflare Workers](https://developers.cloudflare.com/workers/) using the official Astro Cloudflare adapter. The dev and preview servers run on Cloudflare's `workerd` runtime, so local development closely mirrors production.
+
+### CI/CD (GitHub Actions + self-hosted runner)
+
+Pushing to `main` triggers the [deploy workflow](.github/workflows/deploy.yml): the site is built on your self-hosted runner and pushed to Cloudflare with `wrangler deploy`. The Worker serves https://minimal-portfolio.witzdam.com/ via a custom domain.
+
+One-time setup:
+
+1. **Cloudflare — create an API token**: In the Cloudflare dashboard go to *My Profile → API Tokens → Create Token → Create Custom Token* and grant:
+   - *Account* → **Workers Scripts: Edit**
+   - *Account* → **Account Settings: Read**
+   - *Zone* (`witzdam.com`) → **Workers Routes: Edit**
+   - *Zone* (`witzdam.com`) → **DNS: Edit**
+   - *Zone* (`witzdam.com`) → **Zone Settings: Read**
+
+2. **GitHub — add repo secrets**: In *Settings → Secrets and variables → Actions → New repository secret*, add:
+   - `CLOUDFLARE_API_TOKEN` — the token from step 1
+   - `CLOUDFLARE_ACCOUNT_ID` — your account ID (Cloudflare dashboard, right sidebar)
+
+3. **GitHub — register the self-hosted runner**: In *Settings → Actions → Runners → New self-hosted runner*, follow the setup script on your build machine. The runner needs Node.js 22+ (the workflow installs it automatically via `setup-node` if the runner can reach the internet) and network access to Cloudflare for the deploy step.
+
+4. **Cloudflare — clean up the old DNS record** (if any): If `minimal-portfolio.witzdam.com` currently points at the old Docker host, delete that DNS record in the `witzdam.com` zone first — the Worker's custom domain claims that hostname on the next deploy.
+
+5. Push to `main` (or run the workflow manually from the *Actions* tab). Wrangler attaches the custom domain on the first deploy, and the site goes live at https://minimal-portfolio.witzdam.com/.
+
+### Manual deploy
+
+You can also deploy from your machine after [authenticating with Wrangler](https://developers.cloudflare.com/workers/wrangler/commands/#login):
+
+```
+npx wrangler login
+npm run deploy
+```
+
+The worker name can be changed in [`wrangler.jsonc`](wrangler.jsonc), where you can also add bindings (KV, D1, R2, etc.) if you need them.
 
 ## 🔧 Configuration
 
