@@ -7,22 +7,28 @@
     "start": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
+    "deploy": "astro build && wrangler deploy",
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.8",
-    "@astrojs/node": "^10.0.3",
-    "@tailwindcss/vite": "^4.1.17",
-    "astro": "^6.0.8",
-    "astro-icon": "^1.1.0",
-    "marked": "^15.0.4",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/cloudflare": "^14.4.9",
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "astro-icon": "^1.2.0",
+    "marked": "^18.3.0",
     "mdast-util-to-string": "^4.0.0",
     "reading-time": "^1.5.0",
-    "tailwindcss": "^4.1.17",
-    "typescript": "^5.4.3"
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@iconify-json/mdi": "^1.1.64",
-    "@tailwindcss/typography": "^0.5.12"
+    "@iconify-json/mdi": "^1.2.3",
+    "@tailwindcss/typography": "^0.5.20",
+    "wrangler": "^4.169.1"
+  },
+  "overrides": {
+    "postcss-selector-parser": "^6.1.5"
   }
 }
