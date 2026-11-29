@@ -57,9 +57,9 @@ All commands are run from the root of the project, from a terminal:
 
 The site is configured for deployment to [Cloudflare Workers](https://developers.cloudflare.com/workers/) using the official Astro Cloudflare adapter. The dev and preview servers run on Cloudflare's `workerd` runtime, so local development closely mirrors production.
 
-### CI/CD (GitHub Actions + self-hosted runner)
+### CI/CD (GitHub Actions)
 
-Pushing to `main` triggers the [deploy workflow](.github/workflows/deploy.yml): the site is built on your self-hosted runner and pushed to Cloudflare with `wrangler deploy`. The Worker serves https://minimal-portfolio.witzdam.com/ via a custom domain.
+Pushing to `main` triggers the [deploy workflow](.github/workflows/deploy.yml): the site is built on a GitHub-hosted runner (`ubuntu-latest`) and pushed to Cloudflare with `wrangler deploy`. The Worker serves https://minimal-portfolio.witzdam.com/ via a custom domain.
 
 One-time setup:
 
@@ -74,11 +74,9 @@ One-time setup:
    - `CLOUDFLARE_API_TOKEN` — the token from step 1
    - `CLOUDFLARE_ACCOUNT_ID` — your account ID (Cloudflare dashboard, right sidebar)
 
-3. **GitHub — register the self-hosted runner**: In *Settings → Actions → Runners → New self-hosted runner*, follow the setup script on your build machine. The runner needs Node.js 22+ (the workflow installs it automatically via `setup-node` if the runner can reach the internet) and network access to Cloudflare for the deploy step.
+3. **Cloudflare — clean up the old DNS record** (if any): If `minimal-portfolio.witzdam.com` currently points at the old Docker host, delete that DNS record in the `witzdam.com` zone first — the Worker's custom domain claims that hostname on the next deploy.
 
-4. **Cloudflare — clean up the old DNS record** (if any): If `minimal-portfolio.witzdam.com` currently points at the old Docker host, delete that DNS record in the `witzdam.com` zone first — the Worker's custom domain claims that hostname on the next deploy.
-
-5. Push to `main` (or run the workflow manually from the *Actions* tab). Wrangler attaches the custom domain on the first deploy, and the site goes live at https://minimal-portfolio.witzdam.com/.
+4. Push to `main` (or run the workflow manually from the *Actions* tab). Wrangler attaches the custom domain on the first deploy, and the site goes live at https://minimal-portfolio.witzdam.com/.
 
 ### Manual deploy
 
