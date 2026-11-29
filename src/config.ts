@@ -11,7 +11,7 @@ import type {
 export const identity: Identity = {
   name: "Tim Witzdam",
   logo: "/logo.webp",
-  email: "tim@witzdam.com",
+  email: "contact@witzdam.com",
 };
 
 export const navBarLinks: NavBarLink[] = [
@@ -42,7 +42,7 @@ export const socialLinks: SocialLink[] = [
   },
   {
     title: "Mail",
-    url: "mailto:tim@witzdam.com",
+    url: "mailto:contact@witzdam.com",
     icon: "mdi:email",
   },
 ];
